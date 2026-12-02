@@ -1,225 +1,208 @@
-/* =====================================================================
-   styles.css  -  Visual styling for the Club Volunteer Allocation PortaL
-   ===================================================================== */
-
-/* ---------- Page-wide base style ---------- */
 body {
-  font-family: Arial, sans-serif;   /* Use Arial; fall back to any sans-serif font if Arial is missing */
-  background: #f4f6f8;              /* Very light grey-blue page background */
-  color: #222;                      /* Near-black text colour for good readability */
-  margin: 0;                        /* Remove the browser's default outer margin so the header touches the edges */
-  line-height: 1.5;                 /* Space lines at 1.5x font size for comfortable reading */
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+  margin: 0;
+  line-height: 1.5;
 }
 
-/* ---------- Top header bar ---------- */
 header {
-  background: #2f5d8a;              /* Dark blue bar */
-  color: white;                     /* White text on the blue bar */
-  padding: 12px 16px;               /* 12px top/bottom, 16px left/right inner spacing */
-  display: flex;                    /* Lay children out in a flexible row */
-  justify-content: space-between;   /* Push children to opposite ends of the row */
-  align-items: center;              /* Vertically centre the children */
-  flex-wrap: wrap;                  /* Allow children to wrap to a new line on narrow screens */
-  gap: 8px;                         /* 8px gap between wrapped/adjacent children */
+  background: #2f5d8a;
+  color: white;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 header h1 {
-  font-size: 20px;                  /* Make the title 20px (default h1 is much larger) */
-  margin: 0;                        /* Remove default heading margins so the bar stays slim */
+  font-size: 20px;
+  margin: 0;
 }
 
-/* ---------- Navigation bar (tab buttons) ---------- */
 nav {
-  background: #e3e9ef;              /* Light grey-blue strip under the header */
-  padding: 8px 16px;                /* Inner spacing: 8px vertical, 16px horizontal */
-  display: flex;                    /* Put the tab buttons in a row */
-  gap: 8px;                         /* 8px between buttons */
-  flex-wrap: wrap;                  /* Wrap buttons onto extra lines on small screens */
+  background: #e3e9ef;
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 nav button {
-  background: white;                /* Inactive tabs are white */
-  border: 1px solid #b8c4d0;        /* Thin grey-blue outline (overrides the "no border" default for buttons) */
-  color: #222;                      /* Dark text on white tabs */
+  background: white;
+  border: 1px solid #b8c4d0;
+  color: #222;
 }
 
 nav button.active {
-  background: #2f5d8a;              /* The currently open tab turns dark blue */
-  color: white;                     /* ...with white text */
-  border-color: #2f5d8a;            /* ...and its outline matches the fill */
+  background: #2f5d8a;
+  color: white;
+  border-color: #2f5d8a;
 }
 
-/* ---------- Main content area ---------- */
 main {
-  max-width: 1000px;                /* Never stretch wider than 1000px */
-  margin: 16px auto;                /* 16px above/below; "auto" centres it horizontally */
-  padding: 0 12px;                  /* 12px side padding so content doesn't touch screen edges */
+  max-width: 1000px;
+  margin: 16px auto;
+  padding: 0 12px;
 }
 
-/* ---------- Cards (each <section> is a white card) ---------- */
 section {
-  background: white;                /* White card background */
-  border: 1px solid #d5dce3;        /* Thin light border around the card */
-  border-radius: 6px;               /* Slightly rounded corners */
-  padding: 16px;                    /* Inner spacing on all sides */
-  margin-bottom: 16px;              /* Gap between stacked cards */
+  background: white;
+  border: 1px solid #d5dce3;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 16px;
 }
 
 h2 {
-  margin-top: 0;                    /* No extra space above the card heading */
-  font-size: 18px;                  /* Card heading size */
+  margin-top: 0;
+  font-size: 18px;
 }
 
 h3 {
-  font-size: 16px;                  /* Sub-heading size (currently unused in the HTML but kept for future use) */
-  margin-bottom: 8px;               /* Small gap below a sub-heading */
+  font-size: 16px;
+  margin-bottom: 8px;
 }
 
-/* ---------- Form controls ---------- */
 label {
-  display: block;                   /* Put each label on its own line above its input */
-  font-size: 14px;                  /* Slightly small label text */
-  margin-bottom: 4px;               /* Small gap between label and input */
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
 }
 
 input,
 select {
-  width: 100%;                      /* Fill the full width of the grid cell */
-  padding: 8px;                     /* Comfortable inner spacing */
-  border: 1px solid #b8c4d0;        /* Light border */
-  border-radius: 4px;               /* Gently rounded corners */
-  font-size: 14px;                  /* Consistent text size */
-  box-sizing: border-box;           /* Include padding+border inside the 100% width so nothing overflows */
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #b8c4d0;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
 }
 
-/* ---------- Buttons ---------- */
 button {
-  padding: 8px 14px;                /* Button inner spacing */
-  border: none;                     /* No outline by default */
-  border-radius: 4px;               /* Rounded corners */
-  background: #2f5d8a;              /* Default blue button */
-  color: white;                     /* White label */
-  cursor: pointer;                  /* Show the "hand" pointer on hover */
-  font-size: 14px;                  /* Button text size */
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #2f5d8a;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
 }
 
 button.gray {
-  background: #6b7a89;              /* Grey variant for secondary actions (Cancel, Auto-assign) */
+  background: #6b7a89;
 }
 
 button.red {
-  background: #b3402f;              /* Red variant for destructive actions (Delete, Remove) */
+  background: #b3402f;
 }
 
 button.small {
-  padding: 4px 8px;                 /* Compact padding for buttons inside table rows */
-  font-size: 13px;                  /* Slightly smaller text */
+  padding: 4px 8px;
+  font-size: 13px;
 }
 
-/* ---------- Layout grids ---------- */
 .form-grid {
-  display: grid;                                                    /* Use CSS grid for the form fields */
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));      /* As many columns as fit; each at least 190px wide, sharing space equally */
-  gap: 12px;                                                        /* 12px gap between fields */
-  align-items: end;                                                 /* Align cells to the bottom so buttons line up with inputs */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  align-items: end;
 }
 
 .filters {
-  display: grid;                                                    /* Grid for the search box + dropdown filters */
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));      /* Auto columns, each at least 170px */
-  gap: 12px;                                                        /* Space between filter controls */
-  margin: 12px 0;                                                   /* Space above and below the filter row */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
 }
 
-/* ---------- Tables ---------- */
 .table-wrap {
-  overflow-x: auto;                 /* If a table is wider than the screen, scroll sideways instead of breaking the layout */
+  overflow-x: auto;
 }
 
 table {
-  width: 100%;                      /* Table fills its container */
-  border-collapse: collapse;        /* Merge neighbouring cell borders into single lines */
-  font-size: 14px;                  /* Table text size */
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
 }
 
 th,
 td {
-  text-align: left;                 /* Left-align all header and data cells */
-  padding: 8px;                     /* Cell inner spacing */
-  border-bottom: 1px solid #e1e6eb; /* Thin line under each row */
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e1e6eb;
 }
 
 th {
-  background: #f0f3f6;              /* Light grey background for header cells */
+  background: #f0f3f6;
 }
 
-/* ---------- Dashboard statistic tiles ---------- */
 .stats {
-  display: grid;                                                    /* Grid for the summary tiles */
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));      /* Auto columns, each at least 150px */
-  gap: 12px;                                                        /* Space between tiles */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
 }
 
 .stat {
-  background: #f0f3f6;              /* Light grey tile */
-  padding: 12px;                    /* Inner spacing */
-  border-radius: 6px;               /* Rounded corners */
-  text-align: center;               /* Centre the number and caption */
+  background: #f0f3f6;
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
 }
 
 .stat b {
-  display: block;                   /* Put the big number on its own line above the caption */
-  font-size: 26px;                  /* Make the number large */
+  display: block;
+  font-size: 26px;
 }
 
-/* ---------- Progress bars ---------- */
 .bar {
-  background: #dde3e9;              /* Grey track (the empty part of the bar) */
-  border-radius: 4px;               /* Rounded track */
-  height: 12px;                     /* Bar thickness */
-  width: 100%;                      /* Track fills the cell */
-  min-width: 80px;                  /* Never shrink below 80px so it stays visible */
+  background: #dde3e9;
+  border-radius: 4px;
+  height: 12px;
+  width: 100%;
+  min-width: 80px;
 }
 
 .bar div {
-  background: #3f8f5f;              /* Green fill (the width is set inline by JavaScript as a percentage) */
-  height: 12px;                     /* Same thickness as the track */
-  border-radius: 4px;               /* Rounded fill */
+  background: #3f8f5f;
+  height: 12px;
+  border-radius: 4px;
 }
 
-/* ---------- Pop-up style status message ---------- */
 #message {
-  padding: 10px 14px;               /* Inner spacing */
-  border-radius: 4px;               /* Rounded corners */
-  margin-bottom: 12px;              /* Gap below the message */
-  display: none;                    /* Hidden by default; shown only when JS adds .success or .error */
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  display: none;
 }
 
 #message.success {
-  background: #dff2e4;              /* Soft green background */
-  color: #1d5a31;                   /* Dark green text */
-  border: 1px solid #a9d5b7;        /* Green outline */
-  display: block;                   /* Make the message visible */
+  background: #dff2e4;
+  color: #1d5a31;
+  border: 1px solid #a9d5b7;
+  display: block;
 }
 
 #message.error {
-  background: #f9dedb;              /* Soft red background */
-  color: #8a2a1d;                   /* Dark red text */
-  border: 1px solid #e3a9a1;        /* Red outline */
-  display: block;                   /* Make the message visible */
+  background: #f9dedb;
+  color: #8a2a1d;
+  border: 1px solid #e3a9a1;
+  display: block;
 }
 
-/* ---------- Utility classes ---------- */
 .hidden {
-  display: none;                    /* Hides any element (used to switch pages and show/hide the Cancel button) */
+  display: none;
 }
 
 .hint {
-  font-size: 13px;                  /* Small helper text */
-  color: #555;                      /* Muted grey colour */
+  font-size: 13px;
+  color: #555;
 }
 
 .empty {
-  color: #666;                      /* Grey text for "nothing here yet" rows */
-  font-style: italic;               /* Italic to look like placeholder text */
+  color: #666;
+  font-style: italic;
 }

@@ -1,164 +1,157 @@
-<!DOCTYPE html> 
-<html lang="en"> 
-<head> 
-<meta charset="UTF-8"> 
-<meta name="viewport" content="width=device-width, initial-scale=1"> 
-<title>Club Volunteer Allocation Portal</title> <!-- Text shown on the browser tab -->
-<link rel="stylesheet" href="styles.css"> <!-- Loads the external stylesheet (must be in the same folder) -->
-</head> <!-- End of head -->
-<body> <!-- Everything visible on the page goes inside body -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Volunteer Allocation Portal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-<!-- ============ MAIN APP ============ -->
-<div id="app"> <!-- Wrapper around the whole application -->
-  <header> <!-- Top banner -->
-    <h1>Club Volunteer Allocation Portal</h1> <!-- Main title of the portal -->
-  </header> <!-- End of banner -->
+<div id="app">
+  <header>
+    <h1>Club Volunteer Allocation Portal</h1>
+  </header>
 
-  <nav id="nav"> <!-- Navigation bar; JS listens for clicks on it via id="nav" -->
-    <button data-page="dashboard" class="active">Dashboard</button> <!-- Tab for the dashboard; data-page tells JS which page to show; "active" = highlighted at start -->
-    <button data-page="events">Events</button> <!-- Tab for the Events page -->
-    <button data-page="volunteers">Volunteers</button> <!-- Tab for the Volunteers page -->
-    <button data-page="tasks">Tasks</button> <!-- Tab for the Tasks page -->
-    <button data-page="allocation">Allocation</button> <!-- Tab for assigning volunteers to tasks -->
-    <button data-page="attendance">Attendance &amp; Completion</button> <!-- Tab for attendance/progress; &amp; displays as the "&" character -->
-  </nav> <!-- End of navigation bar -->
+  <nav id="nav">
+    <button data-page="dashboard" class="active">Dashboard</button>
+    <button data-page="events">Events</button>
+    <button data-page="volunteers">Volunteers</button>
+    <button data-page="tasks">Tasks</button>
+    <button data-page="allocation">Allocation</button>
+    <button data-page="attendance">Attendance &amp; Completion</button>
+  </nav>
 
-  <main> <!-- Main content area (centred, max 1000px wide) -->
-    <div id="message"></div> <!-- Empty box where JS shows green success / red error messages -->
+  <main>
+    <div id="message"></div>
 
-    <!-- Dashboard -->
-    <div id="dashboard" class="page"> <!-- Dashboard page; class "page" lets JS show/hide it -->
-      <section> <!-- White card -->
-        <h2>Summary</h2> <!-- Card heading -->
-        <div class="stats" id="stats"></div> <!-- JS fills this with the statistic tiles -->
-      </section> <!-- End card -->
-      <section> <!-- Second card -->
-        <h2>Progress by duty type</h2> <!-- Card heading -->
-        <div class="table-wrap"><table id="categoryTable"></table></div> <!-- Scrollable wrapper + table that JS fills with per-duty progress -->
-      </section> <!-- End card -->
-    </div> <!-- End of dashboard page -->
+    <div id="dashboard" class="page">
+      <section>
+        <h2>Summary</h2>
+        <div class="stats" id="stats"></div>
+      </section>
+      <section>
+        <h2>Progress by duty type</h2>
+        <div class="table-wrap"><table id="categoryTable"></table></div>
+      </section>
+    </div>
 
-    <!-- Events -->
-    <div id="events" class="page hidden"> <!-- Events page; "hidden" = not shown until its tab is clicked -->
-      <section> <!-- Card for the add-event form -->
-        <h2>Add an event</h2> <!-- Card heading -->
-        <div class="form-grid"> <!-- Responsive grid of form fields -->
-          <div><label for="eName">Event name</label><input type="text" id="eName" placeholder="e.g. Annual Club Fest"></div> <!-- Text box for the event name; label's "for" links it to the input -->
-          <div><label for="eDate">Date</label><input type="date" id="eDate"></div> <!-- Date picker for the event date -->
-          <div><label for="eLocation">Location</label><input type="text" id="eLocation" placeholder="e.g. Main Auditorium"></div> <!-- Text box for the venue -->
-        </div> <!-- End of form grid -->
-        <p><button id="saveEventBtn">Save event</button></p> <!-- Button JS listens to in order to save the event -->
-      </section> <!-- End card -->
-      <section> <!-- Card for the event list -->
-        <h2>Event list</h2> <!-- Card heading -->
-        <div class="filters"> <!-- Row of search/filter controls -->
-          <input type="text" id="eSearch" placeholder="Search by event name or location"> <!-- Live search box for events -->
-        </div> <!-- End filters -->
-        <div class="table-wrap"><table id="eventTable"></table></div> <!-- Table JS fills with the events -->
-      </section> <!-- End card -->
-    </div> <!-- End of events page -->
+    <div id="events" class="page hidden">
+      <section>
+        <h2>Add an event</h2>
+        <div class="form-grid">
+          <div><label for="eName">Event name</label><input type="text" id="eName" placeholder="e.g. Annual Club Fest"></div>
+          <div><label for="eDate">Date</label><input type="date" id="eDate"></div>
+          <div><label for="eLocation">Location</label><input type="text" id="eLocation" placeholder="e.g. Main Auditorium"></div>
+        </div>
+        <p><button id="saveEventBtn">Save event</button></p>
+      </section>
+      <section>
+        <h2>Event list</h2>
+        <div class="filters">
+          <input type="text" id="eSearch" placeholder="Search by event name or location">
+        </div>
+        <div class="table-wrap"><table id="eventTable"></table></div>
+      </section>
+    </div>
 
-    <!-- Volunteers -->
-    <div id="volunteers" class="page hidden"> <!-- Volunteers page (hidden at start) -->
-      <section> <!-- Card for the add/edit volunteer form -->
-        <h2 id="volunteerFormTitle">Add a volunteer</h2> <!-- Heading; JS changes it to "Edit volunteer" when editing -->
-        <div class="form-grid"> <!-- Responsive grid of form fields -->
-          <div><label for="vName">Name</label><input type="text" id="vName"></div> <!-- Volunteer's name -->
-          <div><label for="vEmail">Email</label><input type="text" id="vEmail"></div> <!-- Volunteer's email (validated by JS) -->
-          <div><label for="vPhone">Phone (10 digits)</label><input type="text" id="vPhone"></div> <!-- Volunteer's phone number (validated by JS) -->
-          <div> <!-- Wrapper for the duty drop-down -->
-            <label for="vPref">Preferred duty</label> <!-- Label for the drop-down -->
-            <select id="vPref"> <!-- Drop-down list of duty types -->
-              <option value="">-- Select --</option> <!-- Placeholder; empty value means "nothing chosen" -->
-              <option>Registration</option> <!-- Duty choice 1 (value defaults to the text) -->
-              <option>Hospitality</option> <!-- Duty choice 2 -->
-              <option>Technical</option> <!-- Duty choice 3 -->
-              <option>Stage</option> <!-- Duty choice 4 -->
-            </select> <!-- End drop-down -->
-          </div> <!-- End wrapper -->
-        </div> <!-- End form grid -->
-        <p> <!-- Paragraph holding the form buttons -->
-          <button id="saveVolunteerBtn">Save volunteer</button> <!-- Saves (adds or updates) the volunteer -->
-          <button class="gray hidden" id="cancelVolunteerBtn">Cancel edit</button> <!-- Grey cancel button; hidden until an edit starts -->
-        </p> <!-- End paragraph -->
-      </section> <!-- End card -->
-      <section> <!-- Card for the volunteer list -->
-        <h2>Volunteer list</h2> <!-- Card heading -->
-        <div class="filters"> <!-- Row of search/filter controls -->
-          <input type="text" id="vSearch" placeholder="Search by name or email"> <!-- Live search box -->
-          <select id="vFilter"> <!-- Drop-down to filter by preferred duty -->
-            <option value="All">All duties</option> <!-- Show everyone -->
-            <option>Registration</option><option>Hospitality</option><option>Technical</option><option>Stage</option> <!-- The four duty filters on one line -->
-          </select> <!-- End filter drop-down -->
-        </div> <!-- End filters -->
-        <div class="table-wrap"><table id="volunteerTable"></table></div> <!-- Table JS fills with volunteers -->
-      </section> <!-- End card -->
-    </div> <!-- End of volunteers page -->
+    <div id="volunteers" class="page hidden">
+      <section>
+        <h2 id="volunteerFormTitle">Add a volunteer</h2>
+        <div class="form-grid">
+          <div><label for="vName">Name</label><input type="text" id="vName"></div>
+          <div><label for="vEmail">Email</label><input type="text" id="vEmail"></div>
+          <div><label for="vPhone">Phone (10 digits)</label><input type="text" id="vPhone"></div>
+          <div>
+            <label for="vPref">Preferred duty</label>
+            <select id="vPref">
+              <option value="">-- Select --</option>
+              <option>Registration</option>
+              <option>Hospitality</option>
+              <option>Technical</option>
+              <option>Stage</option>
+            </select>
+          </div>
+        </div>
+        <p>
+          <button id="saveVolunteerBtn">Save volunteer</button>
+          <button class="gray hidden" id="cancelVolunteerBtn">Cancel edit</button>
+        </p>
+      </section>
+      <section>
+        <h2>Volunteer list</h2>
+        <div class="filters">
+          <input type="text" id="vSearch" placeholder="Search by name or email">
+          <select id="vFilter">
+            <option value="All">All duties</option>
+            <option>Registration</option><option>Hospitality</option><option>Technical</option><option>Stage</option>
+          </select>
+        </div>
+        <div class="table-wrap"><table id="volunteerTable"></table></div>
+      </section>
+    </div>
 
-    <!-- Tasks -->
-    <div id="tasks" class="page hidden"> <!-- Tasks page (hidden at start) -->
-      <section> <!-- Card for the add-task form -->
-        <h2>Add a task</h2> <!-- Card heading -->
-        <p class="hint">Tasks belong to an event. Add an event first if the list is empty.</p> <!-- Small helper text -->
-        <div class="form-grid"> <!-- Responsive grid of form fields -->
-          <div><label for="tEvent">Event</label><select id="tEvent"></select></div> <!-- Drop-down of events; options are added by JS -->
-          <div><label for="tTitle">Task name</label><input type="text" id="tTitle" placeholder="e.g. Front desk check-in"></div> <!-- Task title -->
-          <div> <!-- Wrapper for the duty-type drop-down -->
-            <label for="tCategory">Duty type</label> <!-- Label -->
-            <select id="tCategory"> <!-- Drop-down of duty types -->
-              <option value="">-- Select --</option> <!-- Placeholder (empty value) -->
-              <option>Registration</option><option>Hospitality</option><option>Technical</option><option>Stage</option> <!-- The four duty types -->
-            </select> <!-- End drop-down -->
-          </div> <!-- End wrapper -->
-          <div><label for="tDate">Date</label><input type="date" id="tDate"></div> <!-- Date picker for the task -->
-          <div><label for="tNeeded">Volunteers needed</label><input type="number" id="tNeeded" min="1" max="50"></div> <!-- Number box limited (by the browser's spinner) to 1-50; JS re-checks on save -->
-        </div> <!-- End form grid -->
-        <p><button id="saveTaskBtn">Save task</button></p> <!-- Saves the task -->
-      </section> <!-- End card -->
-      <section> <!-- Card for the task list -->
-        <h2>Task list</h2> <!-- Card heading -->
-        <div class="filters"> <!-- Row of filters -->
-          <select id="tEventFilter"></select> <!-- Filter by event; options filled by JS -->
-          <select id="tFilter"> <!-- Filter by duty type -->
-            <option value="All">All duties</option> <!-- Show every duty -->
-            <option>Registration</option><option>Hospitality</option><option>Technical</option><option>Stage</option> <!-- The four duty filters -->
-          </select> <!-- End duty filter -->
-        </div> <!-- End filters -->
-        <div class="table-wrap"><table id="taskTable"></table></div> <!-- Table JS fills with tasks -->
-      </section> <!-- End card -->
-    </div> <!-- End of tasks page -->
+    <div id="tasks" class="page hidden">
+      <section>
+        <h2>Add a task</h2>
+        <p class="hint">Tasks belong to an event. Add an event first if the list is empty.</p>
+        <div class="form-grid">
+          <div><label for="tEvent">Event</label><select id="tEvent"></select></div>
+          <div><label for="tTitle">Task name</label><input type="text" id="tTitle" placeholder="e.g. Front desk check-in"></div>
+          <div>
+            <label for="tCategory">Duty type</label>
+            <select id="tCategory">
+              <option value="">-- Select --</option>
+              <option>Registration</option><option>Hospitality</option><option>Technical</option><option>Stage</option>
+            </select>
+          </div>
+          <div><label for="tDate">Date</label><input type="date" id="tDate"></div>
+          <div><label for="tNeeded">Volunteers needed</label><input type="number" id="tNeeded" min="1" max="50"></div>
+        </div>
+        <p><button id="saveTaskBtn">Save task</button></p>
+      </section>
+      <section>
+        <h2>Task list</h2>
+        <div class="filters">
+          <select id="tEventFilter"></select>
+          <select id="tFilter">
+            <option value="All">All duties</option>
+            <option>Registration</option><option>Hospitality</option><option>Technical</option><option>Stage</option>
+          </select>
+        </div>
+        <div class="table-wrap"><table id="taskTable"></table></div>
+      </section>
+    </div>
 
-    <!-- Allocation -->
-    <div id="allocation" class="page hidden"> <!-- Allocation page (hidden at start) -->
-      <section> <!-- Single card -->
-        <h2>Assign a volunteer to a task</h2> <!-- Card heading -->
-        <div class="form-grid"> <!-- Responsive grid -->
-          <div><label for="aVolunteer">Volunteer</label><select id="aVolunteer"></select></div> <!-- Drop-down of volunteers (filled by JS) -->
-          <div><label for="aTask">Task</label><select id="aTask"></select></div> <!-- Drop-down of tasks (filled by JS) -->
-          <div><button id="assignBtn">Assign</button></div> <!-- Assigns the chosen volunteer to the chosen task -->
-        </div> <!-- End form grid -->
-        <p class="hint">Or let the portal match volunteers to open tasks using their preferred duty:</p> <!-- Helper text for auto-assign -->
-        <button class="gray" id="autoBtn">Auto-assign by preference</button> <!-- Runs the automatic matching routine -->
-      </section> <!-- End card -->
-    </div> <!-- End of allocation page -->
+    <div id="allocation" class="page hidden">
+      <section>
+        <h2>Assign a volunteer to a task</h2>
+        <div class="form-grid">
+          <div><label for="aVolunteer">Volunteer</label><select id="aVolunteer"></select></div>
+          <div><label for="aTask">Task</label><select id="aTask"></select></div>
+          <div><button id="assignBtn">Assign</button></div>
+        </div>
+        <p class="hint">Or let the portal match volunteers to open tasks using their preferred duty:</p>
+        <button class="gray" id="autoBtn">Auto-assign by preference</button>
+      </section>
+    </div>
 
-    <!-- Attendance -->
-    <div id="attendance" class="page hidden"> <!-- Attendance page (hidden at start) -->
-      <section> <!-- Single card -->
-        <h2>Attendance and completion</h2> <!-- Card heading -->
-        <div class="filters"> <!-- Row of filters -->
-          <input type="text" id="sSearch" placeholder="Search by volunteer or task"> <!-- Live search box -->
-          <select id="sFilter"> <!-- Filter by progress status -->
-            <option value="All">All progress</option> <!-- Show every status -->
-            <option>Assigned</option><option>In Progress</option><option>Completed</option> <!-- The three progress statuses -->
-          </select> <!-- End progress filter -->
-        </div> <!-- End filters -->
-        <div class="table-wrap"><table id="assignmentTable"></table></div> <!-- Table JS fills with assignments -->
-      </section> <!-- End card -->
-    </div> <!-- End of attendance page -->
-  </main> <!-- End of main content -->
-</div> <!-- End of app wrapper -->
+    <div id="attendance" class="page hidden">
+      <section>
+        <h2>Attendance and completion</h2>
+        <div class="filters">
+          <input type="text" id="sSearch" placeholder="Search by volunteer or task">
+          <select id="sFilter">
+            <option value="All">All progress</option>
+            <option>Assigned</option><option>In Progress</option><option>Completed</option>
+          </select>
+        </div>
+        <div class="table-wrap"><table id="assignmentTable"></table></div>
+      </section>
+    </div>
+  </main>
+</div>
 
-<script src="script.js"></script> <!-- Loads the JavaScript last so every element above already exists when the script runs -->
-</body> <!-- End of body -->
-</html> <!-- End of document -->
+<script src="script.js"></script>
+</body>
+</html>
